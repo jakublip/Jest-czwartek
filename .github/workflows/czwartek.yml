@@ -14,7 +14,6 @@ jobs:
   push:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - name: Wyślij powiadomienie
         env:
           TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -31,15 +30,11 @@ jobs:
             if [ "$off" = "+0200" ] && [ "$SCHEDULE" != "0 10 * * 4" ]; then echo "Pomijam (lato)"; exit 0; fi
             if [ "$off" = "+0100" ] && [ "$SCHEDULE" != "0 11 * * 4" ]; then echo "Pomijam (zima)"; exit 0; fi
           fi
-          # Losowe zdanie z pliku zdania.txt (puste linie są pomijane)
-          MSG=$(grep -v '^[[:space:]]*$' zdania.txt | shuf -n 1)
-          [ -n "$MSG" ] || MSG="Czas na film!"
-          jq -n --arg t "$TOPIC" --arg v "$VIDEO" --arg m "$MSG" '{
+          jq -n --arg t "$TOPIC" --arg v "$VIDEO" '{
             topic: $t,
             title: "Jest czwartek, godzina 12",
-            message: $m,
+            message: "Ciekawe co u Maciasa",
             tags: ["movie_camera"],
-            priority: 4,
             click: $v,
             actions: [{action: "view", label: "Oglądaj", url: $v}]
           }' | curl -fsS -H "Content-Type: application/json" -d @- https://ntfy.sh/ > /dev/null

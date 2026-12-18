@@ -21,7 +21,7 @@ Zakładka **Actions** → **Czwartek 12:00** → **Run workflow**. Powiadomienie
 
 ## Tekst powiadomienia
 
-Tytuł: „Jest czwartek, godzina 12”. Treść to co tydzień losowe zdanie z pliku `zdania.txt`, jedno zdanie w linii.
+Tytuł: „Jest czwartek, godzina 12”, treść: „Ciekawe co u Maciasa”. Oba teksty są w pliku `.github/workflows/czwartek.yml`.
 
 ## Zmiana filmu
 
