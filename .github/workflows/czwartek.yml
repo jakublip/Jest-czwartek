@@ -39,6 +39,7 @@ jobs:
             title: "Jest czwartek, godzina 12",
             message: $m,
             tags: ["movie_camera"],
+            priority: 4,
             click: $v,
             actions: [{action: "view", label: "Oglądaj", url: $v}]
           }' | curl -fsS -H "Content-Type: application/json" -d @- https://ntfy.sh/ > /dev/null
