@@ -23,6 +23,12 @@ Zakładka **Actions** → **Czwartek 12:00** → **Run workflow**. Powiadomienie
 
 Tytuł: „Jest czwartek, godzina 12”, treść: „Ciekawe co u Maciasa”. Oba teksty są w pliku `.github/workflows/czwartek.yml`.
 
+## Losowe powiadomienie
+
+Raz w tygodniu, w losowy dzień i o losowej porze między 9:00 a 22:00, przychodzi drugie powiadomienie z innym filmem
+(`.github/workflows/losowy.yml`). Zadanie sprawdza co godzinę, czy to już ten moment, a plik `.losowy-wyslano` pamięta,
+w którym tygodniu już wysłano. Ręczny test: **Actions → Losowe powiadomienie → Run workflow** (wysyła od razu).
+
 ## Zmiana filmu
 
 Edytuj `VIDEO` w pliku `.github/workflows/czwartek.yml`.

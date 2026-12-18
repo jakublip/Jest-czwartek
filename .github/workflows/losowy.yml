@@ -1,0 +1,51 @@
+name: Losowe powiadomienie
+
+on:
+  schedule:
+    - cron: "17 * * * *" # co godzinę; skrypt sam decyduje, czy to już ten moment
+  workflow_dispatch: # ręczny test: wysyła od razu, nie zmienia terminu na ten tydzień
+
+permissions:
+  contents: write
+
+concurrency:
+  group: losowy
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sprawdź termin
+        if: github.event_name == 'schedule'
+        env:
+          TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: ./losowy.sh
+      - name: Wyślij powiadomienie
+        env:
+          TOPIC: ${{ secrets.NTFY_TOPIC }}
+          VIDEO: https://x.com/jakublip1/status/2133226693716529570
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ -z "$TOPIC" ]; then echo "::error::Brak sekretu NTFY_TOPIC."; exit 1; fi
+          if [ "$MANUAL" != "true" ] && [ ! -f .losowy-do-wyslania ]; then exit 0; fi
+          jq -n --arg t "$TOPIC" --arg v "$VIDEO" '{
+            topic: $t,
+            title: "Niespodzianka",
+            message: "Mam coś dla ciebie",
+            tags: ["movie_camera"],
+            click: $v,
+            actions: [{action: "view", label: "Oglądaj", url: $v}]
+          }' | curl -fsS -H "Content-Type: application/json" -d @- https://ntfy.sh/ > /dev/null
+          echo "Wysłano."
+      - name: Zapamiętaj tydzień
+        if: github.event_name == 'schedule'
+        run: |
+          [ -f .losowy-do-wyslania ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .losowy-wyslano
+          git commit -m "Losowe powiadomienie wysłane ($(cat .losowy-wyslano))"
+          git pull --rebase -q
+          git push
