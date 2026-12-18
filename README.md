@@ -19,6 +19,10 @@ nazwa `NTFY_TOPIC`, wartość: nazwa kanału ntfy.
 
 Zakładka **Actions** → **Czwartek 12:00** → **Run workflow**. Powiadomienie przyjdzie od razu.
 
+## Tekst powiadomienia
+
+Tytuł: „Jest czwartek, godzina 12”. Treść to co tydzień losowe zdanie z pliku `zdania.txt`, jedno zdanie w linii.
+
 ## Zmiana filmu
 
 Edytuj `VIDEO` w pliku `.github/workflows/czwartek.yml`.
